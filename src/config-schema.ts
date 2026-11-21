@@ -107,7 +107,7 @@ function validateRelations(config: RelatedConfiguration, ctx: z.RefinementCtx): 
   for (const [name, entries] of [['accounts', config.accounts], ['rules', config.rules]] as const) {
     if (new Set(entries.map(e => e.id)).size !== entries.length) ctx.addIssue({ code: 'custom', message: `duplicate ${name} id` })
   }
-  if (config.accounts.reduce((count, account) => count + (account.receive?.protocol === 'imap' ? account.receive.folders.length : 0), 0) > config.runtime.maxImapConnections) ctx.addIssue({ code: 'custom', message: 'mailbox folder count exceeds maxImapConnections' })
+  if (config.accounts.filter(account => account.receive?.protocol === 'imap').length > config.runtime.maxImapConnections) ctx.addIssue({ code: 'custom', message: 'IMAP account count exceeds maxImapConnections' })
   for (const rule of config.rules) {
     if (!config.accounts.find(a => a.id === rule.account)?.receive) ctx.addIssue({ code: 'custom', message: `${rule.id}: receive account not found` })
     if (!config.accounts.find(a => a.id === rule.reply.account)?.send) ctx.addIssue({ code: 'custom', message: `${rule.id}: send account not found` })

@@ -98,7 +98,7 @@ export function MailPage(props: PageProps) {
               {account.receive.auth.credentialRef !== account.send.auth.credentialRef && secret(account.send.auth.credentialRef, 'mail-outgoing-password', 'outgoingCode')}
             </>}
             {password?.configured && primaryConnection && <div><Button size="sm" disabled={disabled || !password.writable} onClick={() => props.removeCredential(primaryConnection.auth.credentialRef)}>{t(password.remove ? 'undoRemoveCode' : 'removeCode')}</Button></div>}
-            {account.receive?.protocol === 'imap' && accountField('receive.folders', 'folders', account.receive.folders.join(', '))}
+            {account.receive?.protocol === 'imap' && <p className="mail-hint">{t('imapHint')}</p>}
             {account.receive?.protocol === 'pop3' && <p className="mail-hint">{t('pop3Hint')}</p>}
             <div><Button variant="outline" size="sm" disabled={state.dirty || activity.checking || disabled} onClick={props.checkConnection}>{t(activity.checking ? 'checking' : 'check')}</Button></div>
           </> : <p className="mail-hint">{t('passwordFirst')}</p>}

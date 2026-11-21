@@ -26,13 +26,22 @@ const invalidRelations: { name: string; change: (value: Config) => void; message
   { name: 'reserved extraction name', change: value => { value.rules[0]!.extract.body = { source: 'body', after: 'Task:' } }, message: 'report: reserved extraction field' },
   { name: 'missing notification rule', change: value => { value.notifications.rule = 'missing' }, message: 'notification rule not found' },
   { name: 'notifications without a rule', change: value => { value.rules = []; value.notifications.enabled = true }, message: 'notification rule missing' },
-  { name: 'too many IMAP folders', change: value => {
-    const receive = value.accounts[0]!.receive!
-    assert.equal(receive.protocol, 'imap')
-    if (receive.protocol === 'imap') receive.folders = ['INBOX', 'Tasks']
+  { name: 'too many IMAP accounts', change: value => {
+    value.accounts.push({ ...structuredClone(value.accounts[0]!), id: 'second' })
     value.runtime.maxImapConnections = 1
-  }, message: 'mailbox folder count exceeds maxImapConnections' },
+  }, message: 'IMAP account count exceeds maxImapConnections' },
 ]
+
+test('many folders share one IMAP connection across configuration entry points', () => {
+  const value = configuration('/tmp/mail-config-validation')
+  const receive = value.accounts[0]!.receive!
+  assert.ok(receive.protocol === 'imap')
+  receive.folders = Array.from({ length: 12 }, (_, index) => `Tasks/${index}`)
+  value.runtime.maxImapConnections = 1
+  for (const schema of [configurationSchema, Config, settingsValueSchema, settingsSchema]) {
+    assert.ok(schema.safeParse({ ...value, ...(schema === settingsValueSchema || schema === settingsSchema ? { enabled: true } : {}) }).success)
+  }
+})
 
 for (const candidate of invalidRelations) {
   test(`shared configuration validation rejects ${candidate.name} across runtime and settings entry points`, () => {

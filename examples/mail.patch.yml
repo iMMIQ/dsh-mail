@@ -12,7 +12,6 @@
           port: 993
           tls: direct
           auth: { user: bot@example.com, credentialRef: MAIL_PASSWORD }
-          folders: [INBOX]
           initialSync: new-only
         send:
           protocol: smtp

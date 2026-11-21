@@ -8,6 +8,8 @@ declare module 'hoodiecrow-imap' {
     connections: Set<{ socket: Socket }>
     listen(port: number, host: string, callback: () => void): void
     close(callback: () => void): void
+    createMailbox(path: string, defaults?: Record<string, unknown>): unknown
+    deleteMailbox(path: string): unknown
     appendMessage(mailbox: string, flags: string[], internalDate: Date, raw: string): unknown
   }
   export default function createServer(options: Record<string, unknown>): ImapTestServer
