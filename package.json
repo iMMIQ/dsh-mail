@@ -1,6 +1,6 @@
 {
   "name": "dsh-mail",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Rule-driven email tasks and replies for DeepSeek Harness",
   "type": "module",
