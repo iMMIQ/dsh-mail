@@ -7,6 +7,7 @@ import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-cli
 import { mailOperationState, type MailPageFace } from './controller.ts'
 import type { MailLocaleKey } from './locales.ts'
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
+import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 
 type PageProps = PropsRuntime<'plugins.row.config'> & PropsLocale<'plugins.mail'> & InjectFace<MailPageFace>

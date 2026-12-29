@@ -106,7 +106,8 @@ export function apply(ctx, config) {
           await unlink(join(config.root, 'control.json'))
           if (!external) {
             const workspace = await child.workspaceRegistry.create(config.workspace)
-            external = await child.agents.create({ sessionId: brandString('external-session'), meta: { cwd: workspace.path, agentPreset: 'initial-mode' },
+            const cwd = child.workspaceRegistry.environments.mainDirectory(workspace.defaultEnvironmentId)
+            external = await child.agents.create({ sessionId: brandString('external-session'), meta: { cwd, agentPreset: 'initial-mode' },
               agentOptions: { provider: 'mail-fixture', model: 'fixture' }, setup: async agentCtx => { await child.agentPresets.mount(agentCtx, 'initial-mode') } })
             await child.agentPresets.select(external.agent, 'mail-reader')
             await workspace.attachSession(external.agent.id)

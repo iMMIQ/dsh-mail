@@ -35,7 +35,7 @@ async function profileScenario(scenario: 'success' | 'text-only' | 'empty-result
   await mkdir(join(profile, 'node_modules'), { recursive: true })
   await symlink(resolve('node_modules/@deepseek-ai'), join(profile, 'node_modules/@deepseek-ai'), 'dir')
   await symlink(resolve('.'), join(profile, 'node_modules/dsh-mail'), 'dir')
-  const names = ['session-projection', 'session', 'llm', 'tools', 'system-prompt', 'tool-executor-native', 'agent', 'agent-loop',
+  const names = ['session-projection', 'session-store', 'session-data-persisted', 'llm', 'tools', 'system-prompt', 'tool-registry-native', 'agent', 'agent-loop',
     'agent-default-model', 'storage', 'storage-sqlite', 'storage-domain', 'session-persistence-jsonl', 'workspace', 'session-title',
     'shell', 'user-approval', 'permission-presets', 'agent-preset-registry', 'agent-preset', 'credentials-local', 'commands']
   if (scenario === 'reconfigure') names.push('hmr')
@@ -57,7 +57,6 @@ async function profileScenario(scenario: 'success' | 'text-only' | 'empty-result
   const configs: Record<string, object> = {
     hmr: { root: [] },
     'system-prompt': { personaPrefix: 'Execute the mail task using the available tools.' },
-    'agent-loop': { agents: [] },
     'agent-default-model': { provider: 'mail-fixture', model: 'fixture' },
     'storage-sqlite': { path: join(root, 'state.sqlite') }, 'storage-domain': { backend: 'sqlite' },
     'session-persistence-jsonl': { root: join(root, 'sessions'), compression: 'none' },

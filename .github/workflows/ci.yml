@@ -22,9 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - dsh: 0.2.2-alpha.2
-            node24: '24.9.0'
-          - dsh: 0.2.2-rc.1
+          - dsh: 0.4.0-alpha.1
+            node24: '24.22.3'
+          - dsh: 0.4.0-rc.2
             node24: '24'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
-          bun-version: '1.4.4'
+          bun-version: '1.5.0'
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: ${{ matrix.node24 }}

@@ -5,6 +5,7 @@ import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import type {} from '@deepseek-ai/dsh-api-remotes/client'
+import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
 import type { MailSettings } from '../settings.ts'
@@ -22,7 +23,7 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
 }
 
 /** Client services already provided by the standard DSH Web composition. */
-export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote.credentials']
+export const inject = ['slots', 'locale', 'configForms', 'remote', 'remote:credentials']
 
 /** Register the page while its Host settings namespace is available.
  * @param ctx The browser plugin's Cordis context.
@@ -32,7 +33,7 @@ export async function apply(ctx: Context): Promise<void> {
   ctx.effect(() => { const element = document.createElement('style'); element.dataset.plugin = 'dsh-mail'; element.textContent = style; document.head.appendChild(element); return () => element.remove() })
   const off = await ctx.remote.$mount(remote)
   ctx.effect(() => off)
-  ctx.inject(['remote.mailAutomation'], ctx => {
+  ctx.inject(['remote:mailAutomation'], ctx => {
     const page = new MailPageController(ctx.configForms.get<MailSettings>('mail-automation'), {
       describe: refs => ctx.remote.credentials.describe(refs), set: (ref, value) => ctx.remote.credentials.set(ref, value), unset: ref => ctx.remote.credentials.unset(ref),
       getStatus: () => ctx.remote.mailAutomation.getStatus(), checkConnection: id => ctx.remote.mailAutomation.checkConnection(id),

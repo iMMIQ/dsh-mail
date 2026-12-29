@@ -97,8 +97,9 @@ export class DshExecutor implements TaskExecutor {
         }
         else {
           const workspace = await this.ctx.workspaceRegistry.create(selectedWorkspace)
-          if (workspace.path !== selectedWorkspace) throw new MailError('workspace-changed')
-          handle = await this.ctx.agents.create({ sessionId, signal, meta: { cwd: workspace.path, agentPreset: preset.id }, agentOptions, setup })
+          const workspacePath = this.ctx.workspaceRegistry.environments.mainDirectory(workspace.defaultEnvironmentId)
+          if (workspacePath !== selectedWorkspace) throw new MailError('workspace-changed')
+          handle = await this.ctx.agents.create({ sessionId, signal, meta: { cwd: workspacePath, agentPreset: preset.id }, agentOptions, setup })
           await workspace.attachSession(sessionId)
           this.ctx.permissionPresets.set(handle.agent.session, task.rule.task.permissionPreset)
           this.ctx.sessionTitle.rename(handle.agent.session, task.title)
